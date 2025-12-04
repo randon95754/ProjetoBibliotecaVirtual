@@ -1,67 +1,48 @@
 package br.ufrn.imd.biblioteca.model;
 
+import javafx.beans.property.*;
+
 public class Book {
-    private String title;
-    private String author;
-    private String genre;
-    private int publicationYear;
-    private ReadingStatus status;
 
-    public Book(String title, String author, String genre, int publicationYear, ReadingStatus status) {
-        this.title = title;
-        this.author = author;
-        this.genre = genre;
-        this.publicationYear = publicationYear;
-        this.status = status;
+    private final StringProperty title = new SimpleStringProperty();
+    private final StringProperty author = new SimpleStringProperty();
+    private final StringProperty genre = new SimpleStringProperty();
+    private final IntegerProperty publicationYear = new SimpleIntegerProperty();
+    private final ObjectProperty<ReadingStatus> status = new SimpleObjectProperty<>();
+
+    public Book() {}
+
+    public Book(String title, String author, String genre, int year, ReadingStatus status) {
+        this.title.set(title);
+        this.author.set(author);
+        this.genre.set(genre);
+        this.publicationYear.set(year);
+        this.status.set(status);
     }
 
-    
-    public Book() {
-    }
+    // Getters / Setters padrão
+    public String getTitle() { return title.get(); }
+    public void setTitle(String v) { title.set(v); }
+    public StringProperty titleProperty() { return title; }
 
+    public String getAuthor() { return author.get(); }
+    public void setAuthor(String v) { author.set(v); }
+    public StringProperty authorProperty() { return author; }
 
-    public String getTitle() {
-        return title;
-    }
+    public String getGenre() { return genre.get(); }
+    public void setGenre(String v) { genre.set(v); }
+    public StringProperty genreProperty() { return genre; }
 
-    public void setTitle(String title) {
-        this.title = title;
-    }
+    public int getPublicationYear() { return publicationYear.get(); }
+    public void setPublicationYear(int v) { publicationYear.set(v); }
+    public IntegerProperty publicationYearProperty() { return publicationYear; }
 
-    public String getAuthor() {
-        return author;
-    }
-
-    public void setAuthor(String author) {
-        this.author = author;
-    }
-
-    public String getGenre() {
-        return genre;
-    }
-
-    public void setGenre(String genre) {
-        this.genre = genre;
-    }
-
-    public int getPublicationYear() {
-        return publicationYear;
-    }
-
-    public void setPublicationYear(int publicationYear) {
-        this.publicationYear = publicationYear;
-    }
-
-    public ReadingStatus getStatus() {
-        return status;
-    }
-
-    public void setStatus(ReadingStatus status) {
-        this.status = status;
-    }
+    public ReadingStatus getStatus() { return status.get(); }
+    public void setStatus(ReadingStatus v) { status.set(v); }
+    public ObjectProperty<ReadingStatus> statusProperty() { return status; }
 
     @Override
     public String toString() {
-        return title + " (" + author + ")";
+        return getTitle() + " (" + getAuthor() + ")";
     }
 }

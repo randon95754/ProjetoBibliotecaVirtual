@@ -1,6 +1,8 @@
 br\ufrn\imd\biblioteca\repository\BookRepository.class
 br\ufrn\imd\biblioteca\model\ReadingStatus.class
 br\ufrn\imd\biblioteca\app\MainApp.class
+br\ufrn\imd\biblioteca\controller\BookEditController.class
 br\ufrn\imd\biblioteca\service\BookService.class
+br\ufrn\imd\biblioteca\repository\BookRepository$1.class
 br\ufrn\imd\biblioteca\controller\MainController.class
 br\ufrn\imd\biblioteca\model\Book.class

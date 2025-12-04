@@ -12,9 +12,10 @@
         <VBox spacing="10" AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
               AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
 
-            <!-- Barra de ferramentas com botão -->
+            <!-- Barra de ferramentas -->
             <ToolBar>
                 <Button text="Adicionar Livro" onAction="#handleAddBook"/>
+                <Button text="Excluir Livro" onAction="#handleDeleteBook"/>
             </ToolBar>
 
             <!-- Tabela -->
